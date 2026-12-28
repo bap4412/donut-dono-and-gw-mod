@@ -1,0 +1,2 @@
+{"schemaVersion":1,"id":"streamgiveaway","version":"1.0","name":"Stream Giveaway","environment":"client",
+"entrypoints":{"client":["g.Mod"]},"depends":{"minecraft":"26.3","fabric-api":"*"}}
