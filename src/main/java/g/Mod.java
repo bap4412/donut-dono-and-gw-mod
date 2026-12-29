@@ -1028,10 +1028,10 @@ public class Mod implements ClientModInitializer {
             default -> { // star burst
                 for (int i = 0; i < count; i++) {
                     double p = ((age + i * 91) % 900) / 900.0, ang = i * 2.39996;
-                    double x = w / 2 + Math.cos(ang) * p * w * 0.6, y = h / 2 + Math.sin(ang) * p * h * 0.7;
+                    double x = w / 2 + Math.cos(ang) * p * w * 0.6, sy = h / 2 + Math.sin(ang) * p * h * 0.7;
                     int r = 1 + (int) (p * 5);
-                    g.fill((int) x - r, (int) y, (int) x + r + 1, (int) y + 1, 0xFFFFFF99);
-                    g.fill((int) x, (int) y - r, (int) x + 1, (int) y + r + 1, 0xFFFFFF99);
+                    g.fill((int) x - r, (int) sy, (int) x + r + 1, (int) sy + 1, 0xFFFFFF99);
+                    g.fill((int) x, (int) sy - r, (int) x + 1, (int) sy + r + 1, 0xFFFFFF99);
                 }
             }
         }
