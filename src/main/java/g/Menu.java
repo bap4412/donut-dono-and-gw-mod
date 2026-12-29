@@ -9,7 +9,8 @@ import net.minecraft.network.chat.Component;
 
 public class Menu extends Screen {
     static String user = "", seconds = "60";
-    static final String[] GAMES = {"wheel", "guess", "race"}, NAMES = {"Wheel", "Guess", "Race"};
+    static final String[] GAMES = {"wheel", "guess", "race", "anvils", "dogs", "balloons", "lava", "tickle", "spam"},
+            NAMES = {"Wheel", "Guess", "Race", "Anvils", "Dog race", "Balloons", "Lava", "Tickle", "Spam"};
     static int chosen;
 
     Menu() { super(Component.literal("Stream Giveaway")); }
@@ -58,8 +59,11 @@ public class Menu extends Screen {
         box(x + 80, y + 98, 60, seconds, v -> seconds = v);
         button("§6Start / end auction", x + 152, y + 97, 148, () -> {
             if (Mod.auctionEnd > 0) Mod.endAuction();
-            else if (seconds.matches("\\d{1,4}")) {
+            else if (seconds.matches("\\d{1,4}") && !minecraft.player.getMainHandItem().isEmpty()) {
                 Mod.bids.clear();
+                Mod.auctionTest = false;
+                var held = minecraft.player.getMainHandItem(); // hold what you're selling
+                Mod.item = held.isEmpty() ? "nothing (hold the item!)" : held.getCount() + "x " + held.getHoverName().getString();
                 Mod.auctionEnd = System.currentTimeMillis() + Long.parseLong(seconds) * 1000;
             }
         });
